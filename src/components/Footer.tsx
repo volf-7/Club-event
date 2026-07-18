@@ -127,7 +127,7 @@ const Footer = () => {
             <span>BUILD: v2.8.5-LATEST</span>
           </div>
           <div>
-            © {new Date().getFullYear()} ALPHASIA_NEXUS. LICENSE: MIT_TURING.
+            © {new Date().getFullYear()} ALPHASIA. LICENSE: MIT_TURING.
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@ const Events = () => {
 
   const events = [
     {
-      title: "Neural Nexus",
+      title: "Neural Arc",
       description: "Build a deep neural network model to resolve high-priority healthcare diagnostics. Train deep layers on imbalanced medical telemetry datasets.",
       category: "ai",
       difficulty: "Advanced",

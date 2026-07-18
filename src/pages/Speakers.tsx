@@ -95,7 +95,7 @@ const Speakers = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Inspecting node coordinates of the engineering leaders presenting live telemetry architectures at Alphasia Nexus.
+              Inspecting node coordinates of the engineering leaders presenting live telemetry architectures at Alphasia.
             </motion.p>
           </div>
         </div>

@@ -13,7 +13,7 @@ const Index = () => {
     "SYS_INIT: SECURING TURING_SAPIENS_NODE_0...",
     "SEC_KEY: INJECTING AUTHENTICATED KEYFLOW...",
     "COORDS: MAPPED TO BENGALURU_SECTOR_V2...",
-    "LOG: ALPHASIA NEXUS TERMINAL READY.",
+    "LOG: ALPHASIA TERMINAL READY.",
     "TYPE 'help' FOR ACTIVE SYS OPERATIONS.",
   ]);
   const terminalEndRef = useRef<HTMLDivElement>(null);
@@ -51,7 +51,7 @@ const Index = () => {
       case "about":
         response = [
           `> ${terminalInput}`,
-          "ALPHASIA NEXUS: A computational sandbox engineered",
+          "ALPHASIA: A computational sandbox engineered",
           "by the Turing Sapiens club. Crafted as a collaborative",
           "platform where human carbon nodes synthesize solutions",
           "alongside artificial intelligence subsystems.",
@@ -61,7 +61,7 @@ const Index = () => {
         response = [
           `> ${terminalInput}`,
           "ACTIVE CONVERGENCE PICTORIALS:",
-          "  Sector 01: AI Systems (Neural Nexus)",
+          "  Sector 01: AI Systems (Neural)",
           "  Sector 02: Codebases (Code Crusade)",
           "  Sector 03: Robotics Nodes (RoboRumble)",
           "Type command 'register' or use links to proceed.",
@@ -131,7 +131,7 @@ const Index = () => {
 
   // Marquee items
   const marqueeItems = [
-    "ALPHASIA NEXUS GENERATION",
+    "ALPHASIA GENERATION",
     "TURING SAPIENS CORES CONVERGING",
     "SECTOR_01_AI",
     "SECTOR_02_CODE",
@@ -174,7 +174,7 @@ const Index = () => {
                   ALPHASIA
                 </span>
                 <span className="block text-foreground tracking-tight">
-                  NEXUS_INIT
+                  2026_INIT
                 </span>
               </motion.h1>
               
