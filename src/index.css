@@ -1,0 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base colors - Obsidian Midnight */
+    --background: 220 23% 3.5%;
+    --foreground: 220 14% 96%;
+
+    /* Card/Technical surfaces - Carbon Steel */
+    --card: 220 20% 6.2%;
+    --card-foreground: 220 14% 96%;
+
+    --popover: 220 20% 6.2%;
+    --popover-foreground: 220 14% 96%;
+
+    /* Primary - Cyber Orange */
+    --primary: 20 100% 50%;
+    --primary-foreground: 220 23% 3.5%;
+
+    /* Secondary - Acid Lime */
+    --secondary: 72 100% 50%;
+    --secondary-foreground: 220 23% 3.5%;
+
+    /* Accent - Cyber Amber */
+    --accent: 43 100% 50%;
+    --accent-foreground: 220 23% 3.5%;
+
+    /* Muted */
+    --muted: 220 18% 10%;
+    --muted-foreground: 215 12% 60%;
+
+    /* Destructive - Cyber Vermilion */
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 220 14% 96%;
+
+    /* Borders & Inputs - Alloy Gray */
+    --border: 220 18% 14.3%;
+    --input: 220 18% 10%;
+    --ring: 20 100% 50%;
+
+    --radius: 0px; /* Force sharp brutalist corners by default */
+
+    /* Custom design tokens (remapped for backward compatibility) */
+    --glow-cyan: 0 0 30px hsl(20 100% 50% / 0.4);
+    --glow-blue: 0 0 30px hsl(72 100% 50% / 0.4);
+    --glow-violet: 0 0 30px hsl(43 100% 50% / 0.4);
+    --glow-intense: 0 0 60px hsl(20 100% 50% / 0.25), 0 0 100px hsl(72 100% 50% / 0.15);
+
+    /* Glass effect (updated for solid technical feel) */
+    --glass-bg: hsl(220 20% 6.2% / 0.85);
+    --glass-border: hsl(220 18% 14.3% / 0.8);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(20 100% 50%), hsl(43 100% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(43 100% 50%), hsl(72 100% 50%));
+    --gradient-dark: linear-gradient(180deg, hsl(220 20% 6.2%), hsl(220 23% 3.5%));
+    --gradient-hero: radial-gradient(ellipse at 50% 0%, hsl(220 18% 12%) 0%, hsl(220 23% 3.5%) 75%);
+
+    /* Sidebar */
+    --sidebar-background: 220 20% 6.2%;
+    --sidebar-foreground: 220 14% 96%;
+    --sidebar-primary: 20 100% 50%;
+    --sidebar-primary-foreground: 220 23% 3.5%;
+    --sidebar-accent: 220 18% 10%;
+    --sidebar-accent-foreground: 220 14% 96%;
+    --sidebar-border: 220 18% 14.3%;
+    --sidebar-ring: 20 100% 50%;
+  }
+
+  .dark {
+    --background: 220 23% 3.5%;
+    --foreground: 220 14% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Glassmorphism */
+  .glass {
+    @apply bg-card/70 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-strong {
+    @apply bg-card/90 backdrop-blur-2xl border border-white/15;
+  }
+
+  /* Neon glow effects */
+  .glow-cyan {
+    box-shadow: var(--glow-cyan);
+  }
+
+  .glow-blue {
+    box-shadow: var(--glow-blue);
+  }
+
+  .glow-violet {
+    box-shadow: var(--glow-violet);
+  }
+
+  .glow-intense {
+    box-shadow: var(--glow-intense);
+  }
+
+  /* Text glow */
+  .text-glow-cyan {
+    text-shadow: 0 0 20px hsl(185 100% 50% / 0.5), 0 0 40px hsl(185 100% 50% / 0.3);
+  }
+
+  .text-glow-blue {
+    text-shadow: 0 0 20px hsl(210 100% 60% / 0.5), 0 0 40px hsl(210 100% 60% / 0.3);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .gradient-text-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  /* Animated border */
+  .border-glow {
+    @apply relative;
+  }
+
+  .border-glow::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg opacity-50;
+    background: var(--gradient-primary);
+    filter: blur(20px);
+    z-index: -1;
+  }
+
+  /* Hero gradient background */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Animated gradient orbs */
+  .orb {
+    @apply absolute rounded-full blur-3xl opacity-30;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .orb-cyan {
+    @apply bg-primary;
+  }
+
+  .orb-blue {
+    @apply bg-secondary;
+  }
+
+  .orb-violet {
+    @apply bg-accent;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-500;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-2;
+    box-shadow: 0 20px 40px hsl(185 100% 50% / 0.15), 0 0 60px hsl(185 100% 50% / 0.1);
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply relative overflow-hidden px-8 py-4 font-display font-bold text-primary-foreground rounded-lg transition-all duration-300;
+    background: var(--gradient-primary);
+  }
+
+  .btn-primary:hover {
+    @apply scale-105;
+    box-shadow: var(--glow-cyan);
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 font-display font-bold border-2 border-primary text-primary rounded-lg transition-all duration-300;
+    background: transparent;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-primary/10;
+    box-shadow: var(--glow-cyan);
+  }
+
+  /* Section styling */
+  .section-padding {
+    @apply py-20 md:py-32 px-4 md:px-8;
+  }
+
+  /* Timeline styles */
+  .timeline-node {
+    @apply w-4 h-4 rounded-full bg-primary relative;
+    box-shadow: var(--glow-cyan);
+  }
+
+  .timeline-node::after {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-primary animate-ping opacity-50;
+  }
+
+  .timeline-line {
+    @apply w-0.5 bg-gradient-to-b from-primary via-secondary to-accent;
+  }
+
+  /* Speaker card glow ring */
+  .speaker-ring {
+    @apply relative;
+  }
+
+  .speaker-ring::before {
+    content: '';
+    @apply absolute -inset-1 rounded-full opacity-50;
+    background: var(--gradient-primary);
+    filter: blur(8px);
+  }
+
+  /* Form focus states */
+  .input-neon {
+    @apply transition-all duration-300;
+  }
+
+  .input-neon:focus {
+    box-shadow: 0 0 0 2px hsl(185 100% 50% / 0.3), var(--glow-cyan);
+  }
+
+  /* Scroll reveal animation */
+  .reveal {
+    @apply opacity-0 translate-y-8;
+    animation: reveal 0.8s ease-out forwards;
+  }
+
+  /* Stagger children */
+  .stagger > *:nth-child(1) { animation-delay: 0.1s; }
+  .stagger > *:nth-child(2) { animation-delay: 0.2s; }
+  .stagger > *:nth-child(3) { animation-delay: 0.3s; }
+  .stagger > *:nth-child(4) { animation-delay: 0.4s; }
+  .stagger > *:nth-child(5) { animation-delay: 0.5s; }
+  .stagger > *:nth-child(6) { animation-delay: 0.6s; }
+
+  /* HUD Dashboard Card styling */
+  .hud-card {
+    @apply relative bg-card/45 backdrop-blur-xl border border-primary/10 transition-all duration-300 rounded-none overflow-hidden;
+    box-shadow: inset 0 0 20px hsl(185 100% 50% / 0.02);
+  }
+
+  .hud-card::before, .hud-card::after {
+    content: '';
+    @apply absolute w-3 h-3 pointer-events-none;
+    border-color: hsl(185 100% 50% / 0.4);
+    border-style: solid;
+  }
+
+  .hud-card::before {
+    top: 0; left: 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .hud-card::after {
+    bottom: 0; right: 0;
+    border-width: 0 2px 2px 0;
+  }
+
+  .hud-card:hover {
+    @apply border-primary/30 -translate-y-1;
+    box-shadow: inset 0 0 25px hsl(185 100% 50% / 0.05), 0 0 20px hsl(185 100% 50% / 0.1);
+  }
+
+  /* HUD Sub-Accents */
+  .hud-corner-br {
+    @apply absolute w-2 h-2 pointer-events-none;
+    border-color: hsl(210 100% 60% / 0.4);
+    border-style: solid;
+    top: 0; right: 0;
+    border-width: 1.5px 1.5px 0 0;
+  }
+
+  .hud-corner-bl {
+    @apply absolute w-2 h-2 pointer-events-none;
+    border-color: hsl(210 100% 60% / 0.4);
+    border-style: solid;
+    bottom: 0; left: 0;
+    border-width: 0 0 1.5px 1.5px;
+  }
+
+  /* Tech label styled texts */
+  .tech-label {
+    @apply font-display text-[10px] tracking-[0.2em] uppercase text-primary/60;
+  }
+
+  /* Glitch Text on Hover */
+  .glitch-hover {
+    @apply relative transition-all duration-300;
+  }
+
+  .glitch-hover:hover {
+    text-shadow: 2px -1px 0 hsl(270 80% 65% / 0.8), -2px 1px 0 hsl(185 100% 50% / 0.8);
+  }
+
+  /* Dot digital overlay */
+  .dot-grid {
+    background-image: radial-gradient(hsl(185 100% 50% / 0.06) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+  }
+
+  /* CRT Scanline styling */
+  .scanline-overlay {
+    @apply fixed inset-0 z-[9999] pointer-events-none opacity-[0.04];
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 242, 254, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 3px, 3px 100%;
+  }
+
+  /* Glitch screen effect (rare flicker) */
+  @keyframes glitch-flicker {
+    0%, 98%, 100% { opacity: 0.04; }
+    99% { opacity: 0.08; }
+  }
+  .scanline-overlay {
+    animation: glitch-flicker 5s infinite;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-20px) scale(1.05);
+    }
+  }
+
+  @keyframes reveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+
+  /* Delay utilities */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+  .delay-700 { animation-delay: 700ms; }
+  .delay-1000 { animation-delay: 1000ms; }
+}
