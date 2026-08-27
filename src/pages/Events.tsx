@@ -1,110 +1,85 @@
 import { useState } from "react";
-import { Cpu, Code, Bot, Lightbulb, Gamepad2, Shield, Clock, Users, ChevronRight, Terminal as TermIcon, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Cpu, Code, Lightbulb, Camera, Keyboard, Clock, Users, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 
 const Events = () => {
   const [activeFilter, setActiveFilter] = useState("all");
-  const [expandedEvent, setExpandedEvent] = useState<string | null>(null);
 
   const filters = [
-    { id: "all", label: "ALL SECTORS" },
-    { id: "ai", label: "AI SYSTEMS" },
-    { id: "coding", label: "CODEBASE PIPELINES" },
-    { id: "robotics", label: "ROBOTICS NODES" },
-    { id: "general", label: "GENERAL INTEL" },
+    { id: "all", label: "ALL EVENTS" },
+    { id: "coding", label: "CODING & HACKS" },
+    { id: "general", label: "GENERAL & EXPO" },
+    { id: "creative", label: "CREATIVE & MEDIA" },
   ];
 
   const events = [
     {
-      title: "Neural Arc",
-      description: "Build a deep neural network model to resolve high-priority healthcare diagnostics. Train deep layers on imbalanced medical telemetry datasets.",
-      category: "ai",
+      title: "Turing Hacks 4.0",
+      description: "28-Hour National Hackathon powered by Devnovate and presented by Hack with India X oppo. Compete for a 1 Lakh+ prize pool.",
+      category: "coding",
       difficulty: "Advanced",
-      duration: "48 hours",
+      duration: "28 hours",
       teamSize: "2-4",
-      icon: Cpu,
-      code: "NEX-AI-01",
-      tools: ["PyTorch", "Python", "Docker"],
+      icon: Code,
+      code: "TUR-HCK-01",
+      tools: ["Full Stack", "AI", "Blockchain"],
+      image: "/posters/turing-hacks.jpg",
+      date: "1 SEP TO 2 SEP",
     },
     {
-      title: "Code Crusade",
-      description: "Fast-paced competitive programming event focused on optimized algorithmic structures, memory limitations, and cryptographical challenges.",
+      title: "CSS WARS",
+      description: "HTML, CSS, Creativity. Show off your frontend skills and battle for a prize pool of ₹10,000.",
       category: "coding",
       difficulty: "Intermediate",
       duration: "6 hours",
       teamSize: "Individual",
       icon: Code,
-      code: "COD-CRU-02",
-      tools: ["C++", "Java", "Python"],
+      code: "CSS-WAR-02",
+      tools: ["HTML5", "CSS3", "Creativity"],
+      image: "/posters/css-wars.jpg",
+      date: "2 SEP",
     },
     {
-      title: "RoboRumble",
-      description: "Architect and script autonomous robotic nodes designed for arena combat. Program real-time tracking, sensors, and collision checks.",
-      category: "robotics",
-      difficulty: "Advanced",
-      duration: "24 hours",
-      teamSize: "3-5",
-      icon: Bot,
-      code: "ROB-RUM-03",
-      tools: ["ROS", "C++", "Arduino"],
-    },
-    {
-      title: "Ideathon",
-      description: "Pitch groundbreaking integrated tech solutions to industry pioneers. Conceptualize system architectures for complex urban pipelines.",
+      title: "OPPO Experience Zone",
+      description: "Step into the extraordinary. Future starts here. Visit the OPPO Experience Zone to interact with cutting-edge tech.",
       category: "general",
       difficulty: "Beginner",
-      duration: "12 hours",
-      teamSize: "2-4",
-      icon: Lightbulb,
-      code: "GEN-IDE-04",
-      tools: ["System Architecture", "Figma", "Pitch Deck"],
-    },
-    {
-      title: "AI Gaming Arena",
-      description: "Train reinforcement learning models that compete in custom gameplay sandboxes. Design agent state-evaluators and check limits.",
-      category: "ai",
-      difficulty: "Intermediate",
-      duration: "24 hours",
-      teamSize: "2-3",
-      icon: Gamepad2,
-      code: "NEX-GAM-05",
-      tools: ["OpenAI Gym", "Q-Learning", "Python"],
-    },
-    {
-      title: "CyberQuest",
-      description: "Capture the flag security tournament. Exploit code buffer overflows, reverse binary outputs, and trace server networks.",
-      category: "coding",
-      difficulty: "Advanced",
-      duration: "8 hours",
-      teamSize: "2-4",
-      icon: Shield,
-      code: "COD-CYB-06",
-      tools: ["Wireshark", "GDB", "Nmap"],
-    },
-    {
-      title: "ML Marathon",
-      description: "24-hour hyperparameter tuning sprint. Maximize telemetry accuracy metrics over raw, noisy, unlabeled coordinate datasets.",
-      category: "ai",
-      difficulty: "Advanced",
-      duration: "24 hours",
-      teamSize: "2-3",
-      icon: Cpu,
-      code: "NEX-ML-07",
-      tools: ["Scikit-Learn", "XGBoost", "Python"],
-    },
-    {
-      title: "Tech Talks",
-      description: "Deliver brief structural showcases to peer panels. Demo your custom code files, active sandbox frameworks, or hardware integrations.",
-      category: "general",
-      difficulty: "Beginner",
-      duration: "30 min",
+      duration: "1 day",
       teamSize: "Individual",
       icon: Lightbulb,
-      code: "GEN-TLK-08",
-      tools: ["Public Speaking", "Tech Demo"],
+      code: "OPP-EXP-03",
+      tools: ["Networking", "Tech Showcase"],
+      image: "/posters/oppo-zone.jpg",
+      date: "1 SEP",
     },
+    {
+      title: "BLIND BYTE",
+      description: "A Blind Coding Challenge. Test your logic and syntax mastery without seeing your screen! Can you code in the dark?",
+      category: "coding",
+      difficulty: "Advanced",
+      duration: "3 hours",
+      teamSize: "Individual",
+      icon: Keyboard,
+      code: "BLD-BYT-04",
+      tools: ["C++", "Java", "Python"],
+      image: "/posters/blind-byte.jpg",
+      date: "2 SEP | 3 PM - 6 PM | Lab 003 AB2",
+    },
+    {
+      title: "LensLore",
+      description: "Spot Photography Competition presented by oppo. Capture the essence of the event and win from a ₹10,000 prize pool.",
+      category: "creative",
+      difficulty: "Intermediate",
+      duration: "3 days",
+      teamSize: "Individual",
+      icon: Camera,
+      code: "LNS-LRE-05",
+      tools: ["Photography", "Editing", "Creativity"],
+      image: "/posters/lenslore.jpg",
+      date: "1 SEP TO 3 SEP",
+    }
   ];
 
   const filteredEvents =
@@ -125,62 +100,43 @@ const Events = () => {
     }
   };
 
-  const toggleExpand = (code: string) => {
-    setExpandedEvent((prev) => (prev === code ? null : code));
-  };
-
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative min-h-[45vh] flex items-center justify-center overflow-hidden pt-28 pb-12">
+      <section className="relative pt-32 pb-12 overflow-hidden border-b border-white/5">
         <div className="absolute inset-0 dot-grid pointer-events-none opacity-15" />
-        <div className="absolute top-[25%] left-16 bottom-[15%] w-[1px] bg-white/[0.02] hidden md:block" />
-
-        <div className="container mx-auto px-4 md:px-8 text-left relative z-10">
-          <div className="max-w-3xl space-y-6">
-            <motion.span 
-              className="inline-block px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-[9px] font-mono tracking-[0.25em] uppercase"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              // SYSTEM_REGISTRY: CHALLENGES
-            </motion.span>
-            <motion.h1 
-              className="font-display text-5xl md:text-7xl font-black uppercase tracking-tight leading-[0.9]"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              SECTOR <span className="text-primary">CATALOGUE</span>
-            </motion.h1>
-            <motion.p 
-              className="text-muted-foreground text-sm max-w-xl leading-relaxed font-sans"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              Filter target sectors to identify active developer pipelines. Click on any sector record to fetch extended diagnostics parameters.
-            </motion.p>
-          </div>
+        <div className="container mx-auto px-4 md:px-8 text-center relative z-10">
+          <motion.span 
+            className="inline-block px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-[9px] font-mono tracking-[0.25em] uppercase mb-4"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            // SYSTEM_REGISTRY: CHALLENGES
+          </motion.span>
+          <motion.h1 
+            className="font-display text-5xl md:text-7xl font-black uppercase tracking-tight leading-[0.9] mb-6"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            ACTIVE <span className="text-primary">EVENTS</span>
+          </motion.h1>
         </div>
       </section>
 
       {/* Filter Control Bar */}
-      <section className="py-4 sticky top-[57px] md:top-[69px] z-40 bg-[#050608]/90 border-t border-b border-white/5 backdrop-blur-md">
+      <section className="py-4 sticky top-[57px] md:top-[69px] z-40 bg-[#050608]/90 border-b border-white/5 backdrop-blur-md">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="flex flex-wrap items-center justify-start gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             {filters.map((filter) => (
               <button
                 key={filter.id}
-                onClick={() => {
-                  setActiveFilter(filter.id);
-                  setExpandedEvent(null); // Close active details on filter switch
-                }}
-                className={`px-3 py-1.5 font-mono text-[9px] tracking-widest uppercase transition-all duration-255 border ${
+                onClick={() => setActiveFilter(filter.id)}
+                className={`px-4 py-2 font-mono text-[10px] tracking-widest uppercase transition-all duration-200 border rounded-sm ${
                   activeFilter === filter.id
-                    ? "bg-primary border-primary text-[#050608] font-bold"
-                    : "bg-transparent border-white/5 text-muted-foreground hover:text-foreground hover:border-white/15"
+                    ? "bg-primary border-primary text-[#050608] font-bold shadow-[0_0_15px_rgba(157,78,221,0.5)]"
+                    : "bg-[#0C0E12] border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20"
                 }`}
               >
                 // {filter.label}
@@ -190,133 +146,109 @@ const Events = () => {
         </div>
       </section>
 
-      {/* Collapsible spreadsheet directory catalog */}
-      <section className="py-24 relative select-text">
+      {/* Events Grid (Side by side with posters) */}
+      <section className="py-24 relative select-text bg-[#050608]">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="max-w-5xl mx-auto border border-white/5 bg-[#0C0E12] divide-y divide-white/5">
-            
-            {/* Header row - Hidden on small mobile */}
-            <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-4 font-mono text-[8px] tracking-[0.2em] uppercase text-muted-foreground/60 select-none">
-              <div className="col-span-2">// SEC_ID</div>
-              <div className="col-span-4">MODULE_NAME</div>
-              <div className="col-span-2">SYS_DURATION</div>
-              <div className="col-span-2">NODE_LIMIT</div>
-              <div className="col-span-2 text-right">DIAG_RISK</div>
-            </div>
+          <div className="max-w-6xl mx-auto space-y-12">
+            {filteredEvents.map((event, index) => {
+              const IconComponent = event.icon;
+              // Alternate layout left/right
+              const isEven = index % 2 === 0;
 
-            {/* Event List Records */}
-            <div className="divide-y divide-white/5">
-              {filteredEvents.map((event) => {
-                const isExpanded = expandedEvent === event.code;
-                const IconComponent = event.icon;
-                return (
-                  <div key={event.code} className="hover:bg-white/[0.01] transition-colors duration-200">
+              return (
+                <ScrollReveal key={event.code} delay={0.1}>
+                  <div className={`flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} gap-8 items-center bg-[#0C0E12] border border-white/5 p-6 md:p-8 rounded-xl hover:border-primary/40 hover:shadow-[0_0_30px_rgba(157,78,221,0.1)] transition-all duration-300 group`}>
                     
-                    {/* Collapsible Trigger Header */}
-                    <button
-                      onClick={() => toggleExpand(event.code)}
-                      className="w-full text-left grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 px-6 py-5 items-center font-sans text-xs"
-                    >
-                      <div className="col-span-2 font-mono text-[10px] text-primary/80 tracking-wider">
-                        [{event.code}]
-                      </div>
-                      
-                      <div className="col-span-4 flex items-center gap-3">
-                        <div className="w-7 h-7 bg-white/5 border border-white/5 flex items-center justify-center flex-shrink-0 text-muted-foreground group-hover:text-primary">
-                          <IconComponent size={13} />
+                    {/* Poster Side */}
+                    <div className="w-full md:w-2/5 shrink-0 relative overflow-hidden rounded-lg border border-white/10 group-hover:border-primary/50 transition-colors">
+                      <div className="absolute inset-0 bg-primary/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none" />
+                      <img 
+                        src={event.image} 
+                        alt={`${event.title} Poster`} 
+                        className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = "https://placehold.co/600x800/1e1e2f/00f2fe?text=POSTER+MISSING";
+                        }}
+                      />
+                    </div>
+
+                    {/* Details Side */}
+                    <div className="w-full md:w-3/5 flex flex-col space-y-6 md:px-4">
+                      <div className="flex items-center justify-between">
+                        <div className="font-mono text-[10px] text-primary/80 tracking-wider bg-primary/10 px-2 py-1 rounded border border-primary/20">
+                          [{event.code}]
                         </div>
-                        <span className="font-display font-bold uppercase tracking-wider text-sm text-foreground">
-                          {event.title}
-                        </span>
-                      </div>
-
-                      <div className="col-span-2 font-mono text-[10px] text-muted-foreground/75 flex items-center gap-1.5">
-                        <Clock size={12} className="text-secondary/70 md:hidden" />
-                        <span>DUR: {event.duration}</span>
-                      </div>
-
-                      <div className="col-span-2 font-mono text-[10px] text-muted-foreground/75 flex items-center gap-1.5">
-                        <Users size={12} className="text-accent/70 md:hidden" />
-                        <span>SIZE: {event.teamSize}</span>
-                      </div>
-
-                      <div className="col-span-2 text-left md:text-right flex items-center justify-between md:justify-end gap-2.5">
-                        <span className={`px-2 py-0.5 border font-mono text-[8px] tracking-widest uppercase ${getDifficultyColor(event.difficulty)}`}>
+                        <span className={`px-2 py-1 border font-mono text-[9px] tracking-widest uppercase rounded ${getDifficultyColor(event.difficulty)}`}>
                           {event.difficulty}
                         </span>
-                        <motion.div
-                          animate={{ rotate: isExpanded ? 180 : 0 }}
-                          transition={{ duration: 0.2 }}
-                          className="text-muted-foreground/50"
-                        >
-                          <ChevronDown size={14} />
-                        </motion.div>
                       </div>
-                    </button>
 
-                    {/* Expandable Details Drawer */}
-                    <AnimatePresence initial={false}>
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden bg-[#050608]/40 border-t border-white/[0.03]"
-                        >
-                          <div className="px-6 py-6 space-y-6 md:pl-28">
-                            <div className="max-w-2xl space-y-4">
-                              <div className="font-mono text-[8px] text-secondary tracking-widest uppercase">// EXTENDED_SPECIFICATION</div>
-                              <p className="text-muted-foreground text-xs leading-relaxed font-sans">
-                                {event.description}
-                              </p>
-                            </div>
-
-                            {/* Injected Compiler Tools list */}
-                            <div>
-                              <div className="font-mono text-[8px] text-muted-foreground/50 uppercase tracking-widest mb-2">// REQUIRED_COMPILERS</div>
-                              <div className="flex flex-wrap gap-2">
-                                {event.tools.map((tool) => (
-                                  <span
-                                    key={tool}
-                                    className="px-2 py-1 bg-[#0C0E12] border border-white/5 font-mono text-[9px] text-foreground tracking-wider uppercase"
-                                  >
-                                    {tool}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
-
-                            {/* Initializing trigger link */}
-                            <div className="pt-2">
-                              <motion.button 
-                                className="px-5 py-3 bg-primary/10 border border-primary/30 text-primary font-display text-[9px] tracking-widest uppercase flex items-center gap-2 hover:bg-primary hover:text-background transition-all duration-350"
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                              >
-                                <span>// REGISTER SENSORS</span>
-                                <ChevronRight className="w-3.5 h-3.5" />
-                              </motion.button>
-                            </div>
+                      <div>
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className="w-8 h-8 bg-white/5 border border-white/10 flex items-center justify-center rounded text-primary">
+                            <IconComponent size={16} />
                           </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                          <h2 className="font-display text-3xl md:text-4xl font-black uppercase tracking-wider text-foreground group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-primary transition-all duration-300">
+                            {event.title}
+                          </h2>
+                        </div>
+                        <div className="font-mono text-xs text-secondary/90 tracking-widest uppercase mb-4 border-b border-white/5 pb-4">
+                          {event.date}
+                        </div>
+                        <p className="text-muted-foreground text-sm leading-relaxed font-sans">
+                          {event.description}
+                        </p>
+                      </div>
 
+                      <div className="flex flex-wrap gap-4 font-mono text-[10px] text-muted-foreground/80">
+                        <div className="flex items-center gap-1.5 bg-[#050608] px-3 py-1.5 rounded border border-white/5">
+                          <Clock size={12} className="text-secondary" />
+                          <span>{event.duration}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5 bg-[#050608] px-3 py-1.5 rounded border border-white/5">
+                          <Users size={12} className="text-accent" />
+                          <span>{event.teamSize}</span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="font-mono text-[8px] text-muted-foreground/50 uppercase tracking-widest mb-2">// CORE_COMPONENTS</div>
+                        <div className="flex flex-wrap gap-2">
+                          {event.tools.map((tool) => (
+                            <span key={tool} className="px-3 py-1.5 bg-white/5 border border-white/10 font-mono text-[9px] text-foreground tracking-wider uppercase rounded-sm">
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-4">
+                        <motion.button 
+                          className="px-6 py-3 bg-primary text-background font-display font-bold text-[10px] tracking-widest uppercase flex items-center gap-2 hover:shadow-[0_0_20px_rgba(157,78,221,0.5)] transition-all duration-300 rounded"
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                        >
+                          <span>REGISTER NOW</span>
+                          <ChevronRight className="w-4 h-4" />
+                        </motion.button>
+                      </div>
+
+                    </div>
                   </div>
-                );
-              })}
-            </div>
+                </ScrollReveal>
+              );
+            })}
           </div>
 
           {filteredEvents.length === 0 && (
             <motion.div 
-              className="text-center py-20 border border-white/5 bg-[#0C0E12] max-w-5xl mx-auto"
+              className="text-center py-20 border border-white/5 bg-[#0C0E12] max-w-5xl mx-auto rounded-xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
               <span className="text-destructive font-mono text-xs tracking-widest block uppercase">// ERR: CORE_SECTOR_EMPTY</span>
-              <p className="text-muted-foreground text-xs mt-1">No telemetry systems match this sector filter query.</p>
+              <p className="text-muted-foreground text-sm mt-2">No active systems match this sector filter query.</p>
             </motion.div>
           )}
         </div>

@@ -62,15 +62,15 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        // Custom colors for ALPHASIA
-        orange: {
-          glow: "hsl(20 100% 50%)",
+        // Custom colors for events theme
+        purple: {
+          neon: "hsl(270 100% 60%)",
         },
-        lime: {
-          acid: "hsl(72 100% 50%)",
+        cyan: {
+          neon: "hsl(190 100% 50%)",
         },
-        amber: {
-          cyber: "hsl(43 100% 50%)",
+        pink: {
+          neon: "hsl(320 100% 60%)",
         },
       },
       borderRadius: {

@@ -4,6 +4,7 @@ import { ArrowRight, Cpu, Code, Lightbulb, Users, Zap, Trophy, Globe, Shield, Te
 import { motion, AnimatePresence } from "framer-motion";
 import Layout from "@/components/Layout";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/animations/ScrollReveal";
+import Sponsors from "@/components/Sponsors";
 
 const Index = () => {
   // Command Terminal States
@@ -102,27 +103,27 @@ const Index = () => {
 
   const experiences = [
     {
-      title: "AI & Machine Learning",
-      description: "Harness artificial intelligence, train neural network nodes, and deploy predictive systems for high-stakes telemetry tasks.",
+      title: "Turing Hacks 4.0",
+      description: "28-Hour National Hackathon powered by Devnovate and presented by Hack with India X oppo. Compete for a 1 Lakh+ prize pool.",
       icon: Cpu,
-      sector: "SECTOR_01: INTELLIGENCE",
-      tools: ["TensorFlow", "PyTorch", "OpenCV"],
+      sector: "SECTOR_01: HACKATHON",
+      tools: ["Full Stack", "AI", "Web3"],
       active: true,
     },
     {
-      title: "Competitive Coding",
-      description: "Compile optimized algorithms, crack cryptographic keys, and battle in real-time speed coding arenas under strict runtimes.",
+      title: "CSS WARS",
+      description: "Show off your frontend skills with HTML & CSS. Battle for a prize pool of ₹10,000.",
       icon: Code,
-      sector: "SECTOR_02: CODEBASE",
-      tools: ["C++", "Python", "Rust"],
+      sector: "SECTOR_02: FRONTEND",
+      tools: ["HTML5", "CSS3", "Design"],
       active: false,
     },
     {
-      title: "Innovation Labs",
-      description: "Architect hardware prototypes, script custom automations, and pitch groundbreaking hardware-software integrated designs.",
+      title: "OPPO Experience Zone",
+      description: "Step into the extraordinary and experience the future of technology. Future starts here.",
       icon: Lightbulb,
-      sector: "SECTOR_03: INITIATIVE",
-      tools: ["Raspberry Pi", "Arduino", "Embedded C"],
+      sector: "SECTOR_03: SHOWCASE",
+      tools: ["Hardware", "Innovation", "Networking"],
       active: false,
     },
   ];
@@ -131,13 +132,14 @@ const Index = () => {
 
   // Marquee items
   const marqueeItems = [
-    "ALPHASIA GENERATION",
-    "TURING SAPIENS CORES CONVERGING",
-    "SECTOR_01_AI",
-    "SECTOR_02_CODE",
-    "SECTOR_03_HARDWARE",
-    "NODE_STATUS: ONLINE",
-    "CONNECTING TELEMETRY PIXELS",
+    "HACK WITH INDIA X OPPO",
+    "TURING HACKS 4.0",
+    "BLIND BYTE",
+    "CSS WARS",
+    "LENSLORE",
+    "OPPO EXPERIENCE ZONE",
+    "1 LAKH+ PRIZE POOL",
+    "DEVNOVATE POWERED",
   ];
 
   return (
@@ -496,6 +498,9 @@ const Index = () => {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* Sponsors Section */}
+      <Sponsors />
 
       {/* Final Call-to-Action Terminal */}
       <section className="py-28 relative border-t border-white/5 overflow-hidden">

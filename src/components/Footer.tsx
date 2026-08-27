@@ -7,7 +7,7 @@ const Footer = () => {
     { name: "About", path: "/about" },
     { name: "Events", path: "/events" },
     { name: "Timeline", path: "/timeline" },
-    { name: "Speakers", path: "/speakers" },
+
     { name: "Register", path: "/register" },
     { name: "Contact", path: "/contact" },
   ];

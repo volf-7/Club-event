@@ -8,7 +8,7 @@ const navLinks = [
   { name: "About", path: "/about", code: "01" },
   { name: "Events", path: "/events", code: "02" },
   { name: "Timeline", path: "/timeline", code: "03" },
-  { name: "Speakers", path: "/speakers", code: "04" },
+
   { name: "Contact", path: "/contact", code: "05" },
 ];
 
