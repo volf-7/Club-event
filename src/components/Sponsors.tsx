@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ScrollReveal } from "./animations/ScrollReveal";
 
 const sponsors = [
-  { name: "OPPO", role: "Title Sponsor", domain: "oppo.com", tier: "titan" },
-  { name: "Hack with India", role: "Event Partner", domain: "", tier: "core" },
-  { name: "Devnovate", role: "Platform Partner", domain: "devnovate.com", tier: "core" },
-  { name: "Clenira Health", role: "Problem Statement Partner", domain: "clenira.com", tier: "core" },
-  { name: "Balaji Wafers", role: "Snacking Partner", domain: "balajiwafers.com", tier: "support" },
-  { name: "Avatar Protein", role: "Nutrition Partner", domain: "avatarprotein.com", tier: "support" },
-  { name: "Sunderban Hostel", role: "Accommodation Partner", domain: "", tier: "support" },
-  { name: "GeeksforGeeks", role: "Technology Partner", domain: "geeksforgeeks.org", tier: "support" },
+  { name: "OPPO", role: "Title Sponsor", image: "/sponsors/oppo.png", tier: "titan" },
+  { name: "Hack with India", role: "Event Partner", image: "/sponsors/hack-with-india.jpg", tier: "core" },
+  { name: "Devnovate", role: "Platform Partner", image: "/sponsors/devnovate.jpg", tier: "core" },
+  { name: "Clenira Health", role: "Problem Statement Partner", image: "/sponsors/clenira.jpg", tier: "core" },
+  { name: "Balaji Wafers", role: "Snacking Partner", image: "/sponsors/balaji.png", tier: "support" },
+  { name: "Avatar Protein", role: "Nutrition Partner", image: "/sponsors/avatar.png", tier: "support" },
+  { name: "GeeksforGeeks", role: "Technology Partner", image: "/sponsors/gfg.png", tier: "support" },
 ];
 
 const Sponsors = () => {
@@ -50,10 +50,10 @@ const Sponsors = () => {
                     {sponsor.role}
                   </span>
                   
-                  {sponsor.domain ? (
+                  {sponsor.image ? (
                     <>
                       <img
-                        src={`https://logo.clearbit.com/${sponsor.domain}?size=400`}
+                        src={sponsor.image}
                         alt={`${sponsor.name} logo`}
                         className="h-24 md:h-32 object-contain filter drop-shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-transform duration-500 group-hover:scale-110"
                         onError={(e) => {
@@ -83,10 +83,10 @@ const Sponsors = () => {
               <div className="group relative bg-[#0C0E12] border border-white/5 hover:border-primary/50 transition-all duration-500 h-full p-8 flex flex-col items-center justify-center hud-card min-h-[220px]">
                 <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 blur-[30px] rounded-full group-hover:bg-primary/20 transition-colors" />
                 
-                {sponsor.domain ? (
+                {sponsor.image ? (
                   <>
                     <img
-                      src={`https://logo.clearbit.com/${sponsor.domain}?size=200`}
+                      src={sponsor.image}
                       alt={`${sponsor.name} logo`}
                       className="h-12 md:h-16 object-contain filter grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 mb-6"
                       onError={(e) => {
@@ -113,7 +113,7 @@ const Sponsors = () => {
         </div>
 
         {/* SUPPORT TIER */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
           {supports.map((sponsor, idx) => (
             <ScrollReveal key={sponsor.name} delay={idx * 0.05}>
               <div className="group relative bg-[#08090C] border border-white/5 hover:bg-[#0C0E12] transition-all duration-300 p-6 flex flex-col items-center justify-center min-h-[140px]">
@@ -121,10 +121,10 @@ const Sponsors = () => {
                 <span className="absolute top-0 left-0 w-1 h-1 border-t border-l border-white/20 group-hover:border-accent" />
                 <span className="absolute bottom-0 right-0 w-1 h-1 border-b border-r border-white/20 group-hover:border-accent" />
 
-                {sponsor.domain ? (
+                {sponsor.image ? (
                   <>
                     <img
-                      src={`https://logo.clearbit.com/${sponsor.domain}?size=100`}
+                      src={sponsor.image}
                       alt={`${sponsor.name} logo`}
                       className="h-8 object-contain filter grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-90 transition-all duration-500 mb-4"
                       onError={(e) => {
@@ -150,6 +150,17 @@ const Sponsors = () => {
           ))}
         </div>
 
+        {/* View All CTA */}
+        <ScrollReveal className="flex justify-center mt-16">
+          <Link 
+            to="/sponsors"
+            className="px-8 py-4 border border-primary/30 bg-primary/5 hover:bg-primary/10 hover:border-primary text-primary hover:text-white transition-all duration-300 font-display font-bold tracking-[0.2em] uppercase rounded-sm hover:shadow-[0_0_20px_rgba(157,78,221,0.3)] relative group"
+          >
+            <span>INITIALIZE SPONSOR MATRIX</span>
+            <span className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-primary group-hover:border-white transition-colors" />
+            <span className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-primary group-hover:border-white transition-colors" />
+          </Link>
+        </ScrollReveal>
       </div>
     </section>
   );

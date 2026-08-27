@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import About from "./pages/About";
 import Events from "./pages/Events";
 import Timeline from "./pages/Timeline";
+import SponsorsPage from "./pages/SponsorsPage";
 
 import Register from "./pages/Register";
 import Contact from "./pages/Contact";
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/events" element={<Events />} />
           <Route path="/timeline" element={<Timeline />} />
+          <Route path="/sponsors" element={<SponsorsPage />} />
 
           <Route path="/register" element={<Register />} />
           <Route path="/contact" element={<Contact />} />
